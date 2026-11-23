@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-mentio",
+  "version": "0.1.0",
+  "description": "n8n nodes for Mentio social listening: trigger on new mentions and attention items, search and triage mentions, manage keywords, run searches and read analytics.",
+  "license": "MIT",
+  "homepage": "https://docs.mentio.dev/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "mentio",
+    "social listening",
+    "brand monitoring",
+    "mentions"
+  ],
+  "author": {
+    "name": "Mentio",
+    "email": "support@mentio.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mentio-dev/n8n-nodes-mentio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mentio-dev/n8n-nodes-mentio/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/MentioApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Mentio/Mentio.node.js",
+      "dist/nodes/MentioTrigger/MentioTrigger.node.js",
+      "dist/nodes/MentioPollTrigger/MentioPollTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.57.3",
+    "eslint": "9.32.0",
+    "n8n-workflow": "2.16.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

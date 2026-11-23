@@ -1,0 +1,63 @@
+# Publishes n8n-nodes-mentio to npm with a provenance statement, which n8n
+# requires of every community node since 1 May 2026.
+#
+# This file runs in the PUBLIC mirror github.com/mentio-dev/n8n-nodes-mentio,
+# never in the Mentio monorepo (a workflow inside a package folder is not a
+# workflow there). npm provenance needs a public source repository, and n8n
+# checks that the package's repository field names it, so the mirror is
+# where the package is published from.
+#
+# The monorepo's sdk-cli release job tests the package and its mirror job
+# pushes it here with a tag v<version> when package.json carries a version
+# the mirror has no tag for; that tag push starts this workflow.
+#
+# One-time setup on npm (either):
+#   A. Trusted publishing: npmjs.com > n8n-nodes-mentio > Settings > Trusted
+#      Publisher > GitHub Actions: owner mentio-dev, repository
+#      n8n-nodes-mentio, workflow publish.yml. Leave NPM_TOKEN unset here.
+#   B. A granular npm token with publish rights on the package, as the
+#      NPM_TOKEN secret of this repository (needed for the very first
+#      publish, before the package exists on npm).
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5 or later.
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm test
+      - name: Skip a version npm already has
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "n8n-nodes-mentio@${VERSION}" version > /dev/null 2>&1; then
+            echo "n8n-nodes-mentio@${VERSION} is already on npm."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      # `n8n-node release` in CI lints, builds and runs `npm publish` with
+      # provenance (NPM_CONFIG_PROVENANCE) and the RELEASE_MODE prepublish gate.
+      - name: Release
+        if: steps.check.outputs.publish == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm run release

@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-mentio.mentio",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Marketing & Content",
+		"Communication"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.mentio.dev/integrations/n8n#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://docs.mentio.dev/integrations/n8n"
+			}
+		]
+	}
+}
