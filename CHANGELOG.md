@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-13)
+
+- Package author email is pau@mentio.dev.
+
 ## 0.1.0 (2026-11-22)
 
 - Mentio Trigger: new mentions, attention items and account events over signed webhooks, with the channel and rule created on activation and removed on deactivation.
