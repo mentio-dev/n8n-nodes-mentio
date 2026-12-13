@@ -42,7 +42,10 @@ jobs:
           registry-url: https://registry.npmjs.org
       # Trusted publishing needs npm 11.5 or later.
       - run: npm install -g npm@11
-      - run: npm ci
+      # Skip install scripts: native add-ons (isolated-vm) compile for minutes
+      # and a dev dependency runs `npx only-allow pnpm`; neither build nor
+      # tests need them, and the install hung on them in CI.
+      - run: npm ci --ignore-scripts
       - run: npm test
       - name: Skip a version npm already has
         id: check
